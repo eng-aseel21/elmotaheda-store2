@@ -1,0 +1,476 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ألمتحده للاستيراد والتصدير - الأجهزة الفاخرة</title>
+    
+    <!-- تحميل مكتبة Tailwind CSS من سيرفر خارجي سريع ومباشر -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Cairo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        motaheda: {
+                            navy: '#113271',
+                            navyDark: '#0b2452',
+                            gold: '#ffbe1a',
+                            blueBtn: '#4a72d4',
+                            cardBg: '#ffffff',
+                            textGray: '#718096',
+                            borderGray: '#e2e8f0'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- ربط ملف الـ CSS الخارجي (تأكد أن الاسم مطابق لملف الـ CSS لديك) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Header & Navigation -->
+    <header class="bg-motaheda-navy text-white sticky top-0 z-40 shadow-md">
+        <div class="container mx-auto px-4 md:px-8 py-3 flex items-center justify-between">
+            <!-- Brand Logo & Name -->
+            <div class="flex items-center space-x-3 space-x-reverse">
+                <div class="w-12 h-12 flex items-center justify-center">
+                    <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15,65 Q35,50 60,35 Q80,25 75,45 Q70,55 55,60 Q35,65 15,65" fill="#113271"/>
+                        <path d="M20,60 C35,45 55,30 70,30 C75,30 73,38 68,42 C58,50 38,58 20,60" fill="#4a72d4"/>
+                        <circle cx="45" cy="42" r="2.5" fill="#ffbe1a"/>
+                        <circle cx="53" cy="38" r="2.5" fill="#ffbe1a"/>
+                        <circle cx="61" cy="34" r="2.5" fill="#ffbe1a"/>
+                        <path d="M10,65 Q30,55 50,65 T90,65 Q95,50 80,48 Q70,58 50,55 T10,65" fill="#0091ff"/>
+                        <path d="M12,70 Q32,62 52,70 T92,70 C94,76 80,78 52,75 T12,70" fill="#00c3ff"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-base md:text-lg leading-tight tracking-wide text-white">ألمتحده</span>
+                    <span class="text-[9px] text-motaheda-gold font-bold uppercase tracking-wider">للاستيراد والتصدير</span>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex items-center space-x-8 space-x-reverse">
+                <nav class="flex items-center space-x-6 space-x-reverse text-sm font-semibold">
+                    <a href="#" class="text-motaheda-gold border-b-2 border-motaheda-gold pb-1">الرئيسية</a>
+                    <a href="#laptops" class="hover:text-motaheda-gold transition-colors">الأجهزة</a>
+                    <a href="#accessories" class="hover:text-motaheda-gold transition-colors">الإكسسوارات</a>
+                    <a href="#testimonials" class="hover:text-motaheda-gold transition-colors">آراء العملاء</a>
+                    <a href="#contact" class="hover:text-motaheda-gold transition-colors">تواصل معنا</a>
+                </nav>
+                <div class="relative w-48">
+                    <input type="text" id="search-input" oninput="searchProducts()" placeholder="بحث سريع..." class="w-full bg-white/10 text-white placeholder-white/60 text-xs px-4 py-2 pr-8 rounded-full border border-white/20 focus:outline-none focus:bg-white focus:text-slate-800 focus:placeholder-slate-400 transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-white/60 text-xs"></i>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <button onclick="openAdminGate()" class="hover:text-motaheda-gold transition-colors text-xs font-bold flex items-center space-x-1 space-x-reverse bg-white/10 px-3 py-1.5 rounded-lg border border-white/10" title="لوحة المالك">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span class="hidden sm:inline">لوحة المالك</span>
+                </button>
+                <button onclick="openFavorites()" class="hover:text-motaheda-gold transition-colors p-1 relative" title="المفضلة">
+                    <i class="fa-regular fa-heart text-lg"></i>
+                    <span id="fav-badge" class="absolute -top-1 -left-1 bg-red-500 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+                <button onclick="openCart()" class="hover:text-motaheda-gold transition-colors p-1 relative" title="سلة التسوق">
+                    <i class="fa-solid fa-basket-shopping text-lg"></i>
+                    <span id="cart-badge" class="absolute -top-1 -left-1 bg-motaheda-gold text-motaheda-navy text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-1 text-white hover:text-motaheda-gold">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-motaheda-navyDark border-t border-white/10 px-6 py-4 space-y-3">
+            <a href="#" onclick="handleMobileLinkClick()" class="block text-motaheda-gold font-bold">الرئيسية</a>
+            <a href="#laptops" onclick="handleMobileLinkClick('#laptops')" class="block text-white hover:text-motaheda-gold transition-colors">الأجهزة</a>
+            <a href="#accessories" onclick="handleMobileLinkClick('#accessories')" class="block text-white hover:text-motaheda-gold transition-colors">الإكسسوارات</a>
+            <a href="#testimonials" onclick="handleMobileLinkClick('#testimonials')" class="block text-white hover:text-motaheda-gold transition-colors">آراء العملاء</a>
+            <a href="#contact" onclick="handleMobileLinkClick('#contact')" class="block text-white hover:text-motaheda-gold transition-colors">تواصل معنا</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-motaheda-navy text-white overflow-hidden py-16 md:py-24">
+        <div class="absolute inset-y-0 left-0 w-1/2 overflow-hidden pointer-events-none z-0">
+            <div class="absolute capsule-blue w-24 h-96 top-[-50px] right-[250px] opacity-70"></div>
+            <div class="absolute capsule-yellow w-24 h-64 top-[-20px] right-[130px] opacity-95"></div>
+            <div class="absolute capsule-blue w-20 h-80 bottom-[-50px] right-[300px] opacity-60"></div>
+            <div class="absolute capsule-navy w-16 h-72 top-[150px] right-[40px] opacity-80"></div>
+        </div>
+
+        <div class="container mx-auto px-4 md:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 flex justify-center order-last lg:order-first relative">
+                    <div class="absolute -left-12 -top-12 w-48 h-48 bg-motaheda-gold/10 rounded-full blur-3xl -z-10"></div>
+                    <div class="relative max-w-md w-full">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=600" alt="صورة توضيحية للمستخدم" class="rounded-[2.5rem] shadow-2xl border-4 border-white/10 object-cover w-full h-[400px] object-top">
+                        <div class="absolute -bottom-4 -left-4 bg-motaheda-gold text-motaheda-navy p-4 rounded-2xl shadow-xl font-bold text-sm flex items-center space-x-2 space-x-reverse">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>أجهزة كسر زيرو وضمان حقيقي</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 text-right space-y-6 lg:pl-12">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
+                        اختار الجهاز المناسب ليك من
+                        <br>
+                        <span class="text-motaheda-gold">ألمتحده</span> بسهولة
+                    </h1>
+                    <p class="text-slate-200 text-sm md:text-base max-w-xl leading-relaxed font-light">
+                        سواء للدراسة أو الشغل، هنساعدك تلاقي الجهاز اللي يناسب احتياجاتك وميزانيتك من أرقى الموديلات المستوردة.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <a href="#laptops" class="inline-block px-10 py-3 bg-motaheda-blueBtn hover:bg-blue-600 text-white font-bold rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5">
+                            تصفح الأجهزة
+                        </a>
+                        <button onclick="toggleAiAssistant()" class="px-6 py-3 bg-motaheda-gold hover:bg-amber-400 text-motaheda-navy font-bold rounded-xl shadow-lg transition-all transform hover:-translate-y-0.5 flex items-center space-x-2 space-x-reverse">
+                            <span>✨ دردشة مع المساعد الذكي</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-motaheda-navy">ليه إحنا الاختيار الأفضل؟</h2>
+                <div class="w-16 h-1 bg-motaheda-gold mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white p-8 rounded-2xl border border-motaheda-borderGray shadow-sm text-center space-y-4 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-yellow-50 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fa-solid fa-sack-dollar text-motaheda-gold text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-motaheda-navy">أسعار تنافسية</h3>
+                    <p class="text-motaheda-textGray text-xs md:text-sm leading-relaxed">أفضل قيمة مقابل السعر مع خيارات تناسب كل الميزانيات.</p>
+                </div>
+
+                <div class="bg-motaheda-navy text-white p-8 rounded-2xl shadow-xl text-center space-y-4 transform md:-translate-y-2 border border-motaheda-navy">
+                    <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fa-solid fa-shield-halved text-motaheda-gold text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">جودة مضمونة</h3>
+                    <p class="text-slate-200 text-xs md:text-sm leading-relaxed">أجهزة تم اختيارها بدقة لضمان الأداء والكفاءة العالية كسر زيرو.</p>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl border border-motaheda-borderGray shadow-sm text-center space-y-4 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-yellow-50 rounded-full flex items-center justify-center mx-auto">
+                        <i class="fa-regular fa-copy text-motaheda-gold text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-motaheda-navy">مستشارك الأمين</h3>
+                    <p class="text-motaheda-textGray text-xs md:text-sm leading-relaxed">مساعد ذكي مدعوم بالكامل بذكاء ✨ Gemini لترشيح أفضل جهاز فوراً.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Laptops Catalog -->
+    <section id="laptops" class="py-16 bg-slate-50">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-xl md:text-2xl font-bold text-motaheda-navy">تصفح أحدث الأجهزة</h2>
+                <span class="text-xs bg-white px-3 py-1.5 rounded-full border border-slate-200 text-slate-500 font-semibold" id="laptops-count"></span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="laptops-container">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessories Catalog -->
+    <section id="accessories" class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-xl md:text-2xl font-bold text-motaheda-navy">إكسسوارات الأجهزة الفاخرة</h2>
+                <span class="text-xs bg-slate-50 px-3 py-1.5 rounded-full border border-slate-200 text-slate-500 font-semibold" id="accessories-count"></span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="accessories-container">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-slate-50">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-motaheda-navy">آراء عملائنا</h2>
+                <div class="w-16 h-1 bg-motaheda-gold mx-auto mt-3 rounded-full"></div>
+                
+                <!-- LLM integration -->
+                <button onclick="summarizeReviews()" class="mt-4 inline-flex items-center space-x-2 space-x-reverse bg-motaheda-navy text-white text-xs px-4 py-2 rounded-xl hover:bg-motaheda-navyDark transition shadow">
+                    <span>✨ لخص انطباعات عملائنا بالذكاء الاصطناعي</span>
+                </button>
+            </div>
+
+            <!-- Review Summary Card Container -->
+            <div id="review-summary-container" class="max-w-3xl mx-auto mb-10 hidden">
+                <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-6 rounded-2xl border border-amber-200 shadow-sm relative">
+                    <button onclick="closeSummary()" class="absolute top-3 left-3 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+                    <h4 class="font-bold text-sm text-amber-800 mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-sparkles text-amber-500"></i> ملخص ذكاء اصطناعي ✨ لآراء العملاء الحقيقية:
+                    </h4>
+                    <p id="review-summary-text" class="text-xs leading-relaxed text-slate-700"></p>
+                </div>
+            </div>
+
+            <!-- Dynamic Customer reviews list -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12" id="reviews-container">
+                <!-- Dynamic Reviews -->
+            </div>
+
+            <!-- Add Review Form -->
+            <div class="max-w-xl mx-auto bg-white p-6 rounded-2xl border border-motaheda-borderGray shadow-sm">
+                <h4 class="font-bold text-sm text-motaheda-navy mb-4 text-center">شاركنا تجربتك الحقيقية مع المتحدة</h4>
+                <form id="review-form" onsubmit="addCustomerReview(event)" class="space-y-4">
+                    <div>
+                        <input type="text" id="rev-user-name" placeholder="اسمك الكريم" required class="w-full bg-slate-50 border border-slate-200 text-xs px-4 py-2.5 rounded-xl focus:outline-none">
+                    </div>
+                    <div>
+                        <textarea id="rev-user-text" placeholder="اكتب رأيك أو تجربتك مع خدماتنا..." required rows="3" class="w-full bg-slate-50 border border-slate-200 text-xs px-4 py-2.5 rounded-xl focus:outline-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-motaheda-gold hover:bg-amber-400 text-motaheda-navy font-bold text-xs rounded-xl transition-all shadow-md">
+                        إرسال رأيي وتجربتي
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-motaheda-navy">تواصل معنا</h2>
+                <div class="w-16 h-1 bg-motaheda-gold mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto items-stretch">
+                <div class="lg:col-span-7 bg-white p-6 md:p-8 rounded-2xl border border-motaheda-borderGray shadow-sm flex flex-col justify-between">
+                    <form onsubmit="handleMessageSubmit(event)" class="space-y-4">
+                        <div class="relative">
+                            <input type="text" id="contact-name" placeholder="الاسم" required class="w-full bg-slate-50 border border-slate-200 text-xs px-4 py-3 pr-10 rounded-xl focus:outline-none">
+                            <i class="fa-regular fa-user absolute right-3.5 top-3.5 text-slate-400"></i>
+                        </div>
+                        <div class="relative">
+                            <input type="email" id="contact-email" placeholder="البريد الإلكتروني" required class="w-full bg-slate-50 border border-slate-200 text-xs px-4 py-3 pr-10 rounded-xl focus:outline-none">
+                            <i class="fa-regular fa-envelope absolute right-3.5 top-3.5 text-slate-400"></i>
+                        </div>
+                        <textarea id="contact-msg" placeholder="الرسالة..." rows="5" required class="w-full bg-slate-50 border border-slate-200 text-xs px-4 py-3 rounded-xl focus:outline-none"></textarea>
+                        <button type="submit" class="w-full py-3 bg-motaheda-blueBtn text-white font-bold text-xs rounded-xl shadow-md">إرسال</button>
+                    </form>
+                    <div id="success-feedback" class="hidden mt-4 p-3 bg-green-50 border border-green-200 text-green-700 text-xs rounded-xl flex items-center space-x-2 space-x-reverse">
+                        <i class="fa-solid fa-circle-check"></i><span>تم إرسال رسالتك بنجاح!</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 relative flex items-center justify-center min-h-[350px]">
+                    <div class="absolute inset-0 bg-motaheda-gold rounded-3xl transform rotate-3 z-0"></div>
+                    <div class="relative bg-motaheda-navy text-white p-8 rounded-2xl shadow-xl w-full h-full flex flex-col justify-between transform -rotate-1 z-10">
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold border-b border-white/10 pb-3">معلومات التواصل</h3>
+                            <p class="text-xs"><i class="fa-solid fa-phone text-motaheda-gold ml-2"></i>+20 109 494 0339</p>
+                            <p class="text-xs leading-relaxed"><i class="fa-solid fa-location-dot text-motaheda-gold ml-2"></i>طنطا، طنطا (قسم 2)، مركز طنطا، محافظة الغربية، مصر</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-motaheda-navyDark text-white pt-12 pb-6 border-t border-white/10">
+        <div class="container mx-auto px-4 md:px-8 text-center text-xs space-y-4">
+            <p>ألمتحده للاستيراد والتصدير - متخصصون في الأجهزة الفاخرة والمستعملة كسر زيرو بأعلى كفاءة.</p>
+            <div class="pt-6 border-t border-white/10 text-slate-400 text-[11px]">جميع الحقوق محفوظة © 2026</div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-end p-4 hidden backdrop-blur-sm">
+        <div class="bg-white rounded-2xl w-full max-w-md h-[90vh] flex flex-col justify-between overflow-hidden">
+            <div class="bg-motaheda-navy text-white p-4 flex items-center justify-between">
+                <span class="font-bold text-sm">سلة مشترياتك</span>
+                <button onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="cart-items" class="p-6 overflow-y-auto space-y-4 flex-1"></div>
+            <div class="p-6 bg-slate-50 border-t space-y-4">
+                <div class="flex justify-between font-bold text-sm"><span>الإجمالي:</span><span id="cart-total">0 جنيه</span></div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="clearAllCart()" class="py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">تفريغ</button>
+                    <button onclick="checkoutCart()" class="py-2.5 bg-motaheda-blueBtn text-white font-bold rounded-xl text-xs">تأكيد الطلب</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Drawer -->
+    <div id="fav-drawer" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-end p-4 hidden backdrop-blur-sm">
+        <div class="bg-white rounded-2xl w-full max-w-md h-[90vh] flex flex-col justify-between overflow-hidden">
+            <div class="bg-motaheda-navy text-white p-4 flex items-center justify-between">
+                <span class="font-bold text-sm">قائمة المفضلة</span>
+                <button onclick="closeFavorites()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="fav-items" class="p-6 overflow-y-auto space-y-4 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- Admin Password Portal Gate -->
+    <div id="admin-gate-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
+        <div class="bg-white rounded-2xl p-6 w-full max-w-sm border border-slate-200 shadow-xl space-y-4">
+            <div class="text-center">
+                <div class="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-2">
+                    <i class="fa-solid fa-lock text-motaheda-navy text-xl"></i>
+                </div>
+                <h4 class="font-bold text-sm text-motaheda-navy">بوابة صاحب المشروع السرية</h4>
+                <p class="text-[10px] text-slate-400 mt-1">يُرجى إدخال الرمز السري للتحقق</p>
+            </div>
+            <div>
+                <input type="password" id="admin-password-input" placeholder="الرمز السري..." class="w-full bg-slate-50 border border-slate-200 text-xs px-4 py-2.5 rounded-xl text-center focus:outline-none focus:ring-2 focus:ring-motaheda-navy">
+            </div>
+            <div id="gate-error" class="hidden text-[11px] text-red-500 text-center font-bold">الرمز السري الذي أدخلته غير صحيح.</div>
+            <div class="flex gap-2">
+                <button onclick="closeAdminGate()" class="flex-1 py-2 bg-slate-100 text-slate-500 font-bold rounded-xl text-xs">إلغاء</button>
+                <button onclick="verifyAdminPassword()" class="flex-1 py-2 bg-motaheda-navy text-white font-bold rounded-xl text-xs">تحقق ودخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Owner Admin Panel Dashboard -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-sm">
+        <div class="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col justify-between overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-motaheda-navy text-white p-4 flex items-center justify-between">
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <i class="fa-solid fa-sliders text-motaheda-gold"></i>
+                    <span class="font-bold text-sm">لوحة تحكم وإضافة المنتجات - المالك</span>
+                </div>
+                <button onclick="closeAdminDashboard()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto space-y-6 flex-1 bg-slate-50 text-xs">
+                <!-- Add Product Form -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                    <h5 class="font-bold text-xs text-motaheda-navy flex items-center gap-1">
+                        <i class="fa-solid fa-plus-circle text-green-500"></i> إضافة جهاز أو إكسسوار جديد
+                    </h5>
+                    <form id="admin-add-form" onsubmit="saveNewProduct(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-[10px] text-slate-500 mb-1">اسم المنتج</label>
+                            <input type="text" id="add-p-title" required class="w-full border p-2 rounded-lg text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-500 mb-1">السعر (جنيه)</label>
+                            <input type="number" id="add-p-price" required class="w-full border p-2 rounded-lg text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-500 mb-1">القسم</label>
+                            <select id="add-p-cat" class="w-full border p-2 rounded-lg text-xs">
+                                <option value="laptop">لابتوب</option>
+                                <option value="accessory">إكسسوار</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-500 mb-1">رابط الصورة (Unsplash)</label>
+                            <input type="text" id="add-p-img" placeholder="https://..." class="w-full border p-2 rounded-lg text-xs">
+                        </div>
+                        <div class="md:col-span-4 flex justify-end">
+                            <button type="submit" class="bg-motaheda-blueBtn hover:bg-blue-600 text-white px-6 py-2 rounded-lg font-bold">حفظ وإضافة المنتج في المتجر</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Products Management Table -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <h5 class="font-bold text-xs text-motaheda-navy mb-3"><i class="fa-solid fa-list-check"></i> التحكم في المنتجات المتاحة</h5>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse text-[11px]">
+                            <thead>
+                                <tr class="border-b bg-slate-100 text-slate-500">
+                                    <th class="p-2">الاسم</th>
+                                    <th class="p-2">القسم</th>
+                                    <th class="p-2">السعر</th>
+                                    <th class="p-2">التحكم</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-table">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom alert modal -->
+    <div id="custom-toast" class="fixed bottom-6 right-6 bg-slate-900 text-white text-xs px-5 py-3 rounded-xl shadow-2xl z-50 flex items-center space-x-2 space-x-reverse hidden">
+        <i class="fa-solid fa-circle-info text-motaheda-gold"></i>
+        <span id="toast-text"></span>
+    </div>
+
+    <!-- Smart AI Assistant Floating Widget -->
+    <div class="fixed bottom-6 left-6 z-50">
+        <button onclick="toggleAiAssistant()" class="ai-pulse w-14 h-14 bg-motaheda-gold text-motaheda-navy rounded-full flex items-center justify-center shadow-2xl relative border border-white/20">
+            <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+        </button>
+    </div>
+
+    <div id="ai-chat-container" class="fixed bottom-24 left-6 z-50 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-motaheda-borderGray flex flex-col overflow-hidden hidden transition-all duration-300 transform scale-95 origin-bottom-left">
+        <div class="bg-motaheda-navy text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2 space-x-reverse">
+                <div class="w-8 h-8 bg-motaheda-gold text-motaheda-navy rounded-full flex items-center justify-center text-sm"><i class="fa-solid fa-robot"></i></div>
+                <div>
+                    <h3 class="font-bold text-xs">مساعد الشراء الذكي</h3>
+                    <p class="text-[9px] text-motaheda-gold">متصل بذكاء ✨ Gemini</p>
+                </div>
+            </div>
+            <button onclick="toggleAiAssistant()"><i class="fa-solid fa-minus"></i></button>
+        </div>
+        <div id="ai-messages" class="p-4 h-72 overflow-y-auto space-y-3 bg-slate-50 text-xs">
+            <div class="flex items-start space-x-2 space-x-reverse">
+                <div class="bg-white border p-2.5 rounded-2xl rounded-tr-none shadow-sm max-w-[85%] text-slate-700">
+                    مرحباً بك! 👋 أنا مستشارك الذكي لـ المتحدة. أخبرني بميزانيتك أو نوع استخدامك المفضل (دراسة، برمجة، ألعاب)، وسأرشح لك أفضل الخيارات المتاحة فوراً!
+                </div>
+            </div>
+        </div>
+        <div class="px-3 py-2 bg-slate-100/80 border-t flex flex-wrap gap-1.5">
+            <button onclick="sendQuickPrompt('✨ رشح لي لابتوب للدراسة والعمل بميزانية تحت 25,000 ج.م')" class="bg-white border text-[10px] px-2 py-1 rounded-lg text-slate-600">✨ لابتوب تحت 25 ألف</button>
+            <button onclick="sendQuickPrompt('✨ ميزانيتي مفتوحة وأبحث عن لابتوب جيمنج قوي للألعاب الثقيلة')" class="bg-white border text-[10px] px-2 py-1 rounded-lg text-slate-600">✨ جهاز ألعاب</button>
+        </div>
+        <div class="p-3 bg-white border-t flex items-center space-x-2 space-x-reverse">
+            <input type="text" id="ai-user-input" onkeydown="handleAiInputKey(event)" placeholder="اسأل المساعد الذكي عن الأجهزة هنا..." class="flex-1 bg-slate-50 border rounded-xl px-3 py-2 text-xs focus:outline-none">
+            <button onclick="sendAiMessage()" class="w-8 h-8 bg-motaheda-navy text-white rounded-xl flex items-center justify-center"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+        </div>
+    </div>
+
+    <!-- ربط ملف الـ JS الخارجي -->
+    <script src="/js/script.js"></script>
+</body>
+</html>     
